@@ -129,10 +129,9 @@ h1{
 
 /* Recherche */
 .hero-recherche{
-  display:grid;grid-template-columns:1fr 170px 165px 175px auto;gap:10px;margin-bottom:14px
+  display:grid;grid-template-columns:1fr 190px 180px auto;gap:10px;margin-bottom:14px
 }
-@media (max-width:940px){.hero-recherche{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.hero-recherche{grid-template-columns:1fr}}
+@media (max-width:740px){.hero-recherche{grid-template-columns:1fr}}
 input,select,button{
   font:inherit;color:var(--texte);background:var(--fond);
   border:1px solid var(--trait);border-radius:11px;padding:12px 14px;
@@ -145,7 +144,7 @@ input:focus,select:focus{border-color:var(--marine)}
 }
 .btn-chercher:hover{opacity:.92}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
-.btn-primaire,.btn-secondaire{
+.btn-primaire,.btn-secondaire,.btn-etrangers{
   display:inline-flex;align-items:center;justify-content:center;
   min-height:44px;padding:10px 18px;border-radius:10px;font-weight:600;
   font-size:.94rem;text-decoration:none;cursor:pointer
@@ -155,6 +154,11 @@ input:focus,select:focus{border-color:var(--marine)}
 .btn-secondaire{background:var(--carte);color:var(--marine);border:1px solid var(--trait)}
 @media (prefers-color-scheme:dark){.btn-secondaire{color:var(--texte)}}
 .btn-secondaire:hover{border-color:var(--marine);text-decoration:none}
+.btn-etrangers{
+  background:var(--ok-fond);color:var(--ok);
+  border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)
+}
+.btn-etrangers:hover{opacity:.9;text-decoration:none}
 
 /* Sections */
 main{max-width:1080px;margin:auto;padding:28px 20px 12px}
@@ -357,16 +361,14 @@ footer{
           <option value="Guichet-Emplois">Guichet-Emplois</option>
           <option value="Adzuna">Adzuna</option>
         </select>
-        <select id="ouverture" aria-label="Ouverture internationale">
-          <option value="">Tous les statuts</option>
-          <option value="intl">Ouvert international</option>
-          <option value="eimt">Employeurs EIMT</option>
-        </select>
         <button id="btn-chercher" class="btn-chercher" type="button">Chercher</button>
       </div>
       <div class="hero-cta">
         <a class="btn-primaire" href="#offres">Voir les offres</a>
         <a class="btn-secondaire" href="#employeurs" id="cta-eimt">Employeurs EIMT</a>
+        <a id="btn-etrangers" class="btn-etrangers" href="https://www.jobbank.gc.ca/jobsearch/jobsearch?page=1&sort=M&fskl=101010" target="_blank" rel="noopener">
+          Travailleurs étrangers (Guichet-Emplois) ↗
+        </a>
       </div>
     </div>
   </section>
@@ -379,7 +381,9 @@ footer{
       </div>
 
       <div id="panel-offres">
-        <p class="explication-onglet">Postes ouverts publiés récemment sur des portails publics au Canada. Vérifiez la mention « Canadiens et candidats internationaux » sur l’annonce d’origine.</p>
+        <p class="explication-onglet">
+          Postes ouverts publiés récemment sur des portails publics au Canada. Pour cibler uniquement les employeurs recrutant à l’étranger, utilisez le bouton vert <strong>Travailleurs étrangers (Guichet-Emplois)</strong> ci-dessus.
+        </p>
         <p id="compteur" class="compteur"></p>
         <ul id="liste" class="grille-offres"></ul>
         <button id="plus" class="btn-plus" type="button">Afficher plus (20)</button>
@@ -453,6 +457,17 @@ footer{
       <h2 id="titre-res" class="bloc-titre">Ressources officielles (Emploi & Études)</h2>
       <p class="bloc-sous">Liens directs vers les sites gouvernementaux et organismes reconnus.</p>
       <div class="accordeon-liste">
+        <details class="acc">
+          <summary>Travailleurs étrangers temporaires (Guichet-Emplois) <span class="tag-officiel">Site officiel ↗</span></summary>
+          <div class="acc-contenu">
+            <p>Portail officiel regroupant les postes publiés par des employeurs ayant demandé ou obtenu une EIMT.</p>
+            <div class="acc-liens">
+              <a href="https://www.guichetemplois.gc.ca/landing-tfw-international.xhtml" target="_blank" rel="noopener">Portail Guichet-Emplois (TET) ↗</a>
+              <a href="https://www.jobbank.gc.ca/jobsearch/jobsearch?page=1&sort=M&fskl=101010" target="_blank" rel="noopener">Recherche filtrée (fskl=101010) ↗</a>
+            </div>
+          </div>
+        </details>
+
         <details class="acc">
           <summary>Immigration francophone <span class="tag-officiel">Site officiel ↗</span></summary>
           <div class="acc-contenu">
@@ -567,8 +582,8 @@ const PLUS_BTN = document.getElementById("plus");
 const RECHERCHE_EL = document.getElementById("recherche");
 const PROVINCE_EL = document.getElementById("province");
 const SOURCE_EL = document.getElementById("source");
-const OUVERTURE_EL = document.getElementById("ouverture");
 const BTN_CHERCHER = document.getElementById("btn-chercher");
+const BTN_ETRANGERS = document.getElementById("btn-etrangers");
 
 const TAB_OFFRES = document.getElementById("tab-offres");
 const TAB_EIMT = document.getElementById("tab-eimt");
@@ -606,8 +621,12 @@ function extraireOffres(data) {
   return [];
 }
 
-function estOuvertInternational(job) {
-  return Boolean(job.international || job.open_to_international || /international/i.test(String(job.eligibility || "")));
+function majLienEtrangers() {
+  if (!BTN_ETRANGERS) return;
+  const q = encodeURIComponent((RECHERCHE_EL.value || "").trim());
+  const prov = encodeURIComponent((PROVINCE_EL.value || "").trim());
+  BTN_ETRANGERS.href =
+    `https://www.jobbank.gc.ca/jobsearch/jobsearch?page=1&sort=M&fskl=101010&searchstring=${q}&locationstring=${prov}`;
 }
 
 function remplirProvinces(offres) {
@@ -625,13 +644,10 @@ function appliquerFiltres() {
   const q = (RECHERCHE_EL.value || "").trim().toLowerCase();
   const prov = PROVINCE_EL.value || "";
   const source = SOURCE_EL.value;
-  const ouverture = OUVERTURE_EL.value;
 
   const filtre = (job) => {
     if (source && job.source !== source) return false;
     if (prov && job.province !== prov) return false;
-    if (ouverture === "intl" && !estOuvertInternational(job)) return false;
-    if (ouverture === "eimt" && !Boolean(job.eimt_employer)) return false;
     if (!q) return true;
     const texte = [
       job.title, job.employer, job.city, job.province,
@@ -646,6 +662,7 @@ function appliquerFiltres() {
   COMPTEUR_EL.textContent = `${offresFiltrees.length} offre(s) trouvée(s)`;
   EIMT_COMPTEUR_EL.textContent = `${eimtFiltrees.length} employeur(s) / offre(s) EIMT`;
 
+  majLienEtrangers();
   rendreOffres(true);
   rendreEimt(true);
 }
@@ -658,13 +675,11 @@ function rendreOffres(reset = false) {
     const employeur = job.employer && job.employer !== "NA" ? escapeHtml(job.employer) : "";
     const lieu = escapeHtml([job.city, job.province].filter(Boolean).join(", "));
     const meta = [employeur, lieu || "Canada", job.date ? escapeHtml(job.date) : ""].filter(Boolean).join(" • ");
-    const intlBadge = estOuvertInternational(job) ? `<span class="badge intl">Candidats internationaux</span>` : "";
     li.innerHTML = `
       <div>
         <h3>${escapeHtml(job.title || "Poste sans titre")}</h3>
         <p class="meta">${meta}</p>
         <div class="badges">
-          ${intlBadge}
           ${job.salary ? `<span class="badge salaire">${escapeHtml(job.salary)}</span>` : ""}
           ${job.source ? `<span class="badge">${escapeHtml(job.source)}</span>` : ""}
           ${job.keyword ? `<span class="badge">${escapeHtml(job.keyword)}</span>` : ""}
@@ -729,10 +744,6 @@ EIMT_PLUS_BTN.addEventListener("click", () => rendreEimt(false));
 RECHERCHE_EL.addEventListener("input", appliquerFiltres);
 PROVINCE_EL.addEventListener("change", appliquerFiltres);
 SOURCE_EL.addEventListener("change", appliquerFiltres);
-OUVERTURE_EL.addEventListener("change", () => {
-  if (OUVERTURE_EL.value === "eimt") activerOnglet("eimt");
-  appliquerFiltres();
-});
 BTN_CHERCHER.addEventListener("click", () => {
   appliquerFiltres();
   document.getElementById("offres").scrollIntoView({ behavior: "smooth" });
