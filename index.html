@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Malkia emploi — Offres d’emploi au Canada</title>
+<title>Malkia emploi — Offres d’emploi et Études au Canada</title>
 <style>
 :root{
   --fond:#f5f4f0;--carte:#ffffff;--texte:#132230;--doux:#526475;
@@ -11,6 +11,7 @@
   --marine:#122338;--trait:#dfe4ea;--badge:#eef1f4;
   --ok:#156a3a;--ok-fond:#e4f3ea;
   --ambre:#9a5b13;--ambre-fond:#fdf3e4;
+  --etudes:#0f6b64;--etudes-fond:#e3f4f2;
   --ombre:0 10px 28px rgba(18,35,56,.07);
   color-scheme:light dark
 }
@@ -21,6 +22,7 @@
     --marine:#09111b;--trait:#26384b;--badge:#1d2e40;
     --ok:#6ee7a0;--ok-fond:rgba(110,231,160,.14);
     --ambre:#f3b562;--ambre-fond:rgba(243,181,98,.15);
+    --etudes:#5eead4;--etudes-fond:rgba(94,234,212,.14);
     --ombre:0 12px 30px rgba(0,0,0,.38)
   }
 }
@@ -35,7 +37,6 @@ body{
 /* Header & Navigation */
 .topbar{
   position:sticky;top:0;z-index:50;
-  background:var(--carte);
   backdrop-filter:blur(12px);
   background:color-mix(in srgb,var(--carte) 92%,transparent);
   border-bottom:1px solid var(--trait)
@@ -84,11 +85,12 @@ body{
 }
 
 /* Hero */
-.hero{max-width:1080px;margin:24px auto 0;padding:0 20px}
+.hero{max-width:1080px;margin:20px auto 0;padding:0 20px}
 .hero-carte{
   background:var(--carte);border:1px solid var(--trait);border-radius:20px;
-  padding:30px 26px;box-shadow:var(--ombre)
+  padding:26px 22px;box-shadow:var(--ombre)
 }
+@media (min-width:740px){.hero-carte{padding:30px 28px}}
 .badge-maj{
   display:inline-flex;align-items:center;gap:6px;
   padding:5px 12px;border-radius:999px;
@@ -96,14 +98,41 @@ body{
   margin-bottom:12px
 }
 h1{
-  margin:0 0 18px;font-size:clamp(1.7rem,3.4vw,2.35rem);
-  line-height:1.15;letter-spacing:-.02em;max-width:24ch;color:var(--marine)
+  margin:0 0 10px;font-size:clamp(1.65rem,3.4vw,2.3rem);
+  line-height:1.15;letter-spacing:-.02em;max-width:26ch;color:var(--marine)
 }
 @media (prefers-color-scheme:dark){h1{color:var(--texte)}}
-.hero-recherche{
-  display:grid;grid-template-columns:1fr 200px 180px auto;gap:10px;margin-bottom:16px
+.hero-sous{margin:0 0 18px;color:var(--doux);font-size:.98rem;max-width:60ch}
+
+/* Séparation claire Emplois / Études */
+.parcours-grille{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px
 }
-@media (max-width:740px){.hero-recherche{grid-template-columns:1fr}}
+@media (max-width:740px){.parcours-grille{grid-template-columns:1fr}}
+.parcours-carte{
+  display:flex;align-items:flex-start;gap:12px;text-decoration:none;
+  padding:16px;border-radius:16px;border:1px solid var(--trait);
+  transition:transform .15s ease,border-color .15s ease
+}
+.parcours-carte:hover{transform:translateY(-2px);text-decoration:none}
+.parcours-carte.emploi{background:color-mix(in srgb,var(--accent-doux) 70%,var(--carte));border-color:color-mix(in srgb,var(--accent) 35%,var(--trait))}
+.parcours-carte.etudes{background:var(--etudes-fond);border-color:color-mix(in srgb,var(--etudes) 35%,var(--trait))}
+.parcours-icone{font-size:1.45rem;line-height:1}
+.parcours-titre{display:block;font-weight:700;font-size:1.03rem;color:var(--marine)}
+@media (prefers-color-scheme:dark){.parcours-titre{color:var(--texte)}}
+.parcours-desc{display:block;font-size:.88rem;color:var(--doux);margin-top:2px}
+
+.alerte-anti-arnaque{
+  margin:0 0 18px;padding:12px 14px;border-radius:12px;
+  background:var(--ambre-fond);color:var(--ambre);font-size:.88rem;font-weight:500
+}
+
+/* Recherche */
+.hero-recherche{
+  display:grid;grid-template-columns:1fr 170px 165px 175px auto;gap:10px;margin-bottom:14px
+}
+@media (max-width:940px){.hero-recherche{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.hero-recherche{grid-template-columns:1fr}}
 input,select,button{
   font:inherit;color:var(--texte);background:var(--fond);
   border:1px solid var(--trait);border-radius:11px;padding:12px 14px;
@@ -168,6 +197,7 @@ ul.grille-offres h3{margin:0 0 4px;font-size:1.08rem;line-height:1.3}
 .badge{background:var(--badge);color:var(--texte);border-radius:999px;padding:4px 10px;font-size:.8rem}
 .badge.salaire{background:var(--ok-fond);color:var(--ok);font-weight:600}
 .badge.eimt{background:var(--ambre-fond);color:var(--ambre);font-weight:600}
+.badge.intl{background:var(--etudes-fond);color:var(--etudes);font-weight:600}
 .carte-actions{padding-top:10px;border-top:1px solid var(--trait)}
 a{color:var(--marine);font-weight:600;text-decoration:none}
 @media (prefers-color-scheme:dark){a{color:var(--texte)}}
@@ -208,7 +238,7 @@ a:hover{text-decoration:underline}
   color:var(--texte);padding-top:8px;border-top:1px solid var(--trait)
 }
 
-/* Accordéons (Ressources & FAQ) */
+/* Accordéons */
 .accordeon-liste{display:grid;gap:10px}
 details.acc{
   background:var(--carte);border:1px solid var(--trait);border-radius:14px;
@@ -281,9 +311,9 @@ footer{
       </a>
       <button id="btn-menu" class="btn-menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
       <nav id="nav-liens" class="nav-liens" aria-label="Navigation principale">
-        <a href="#offres">Offres</a>
+        <a href="#offres">Emplois</a>
         <a href="#employeurs" id="nav-eimt">Employeurs EIMT</a>
-        <a href="#ressources">Ressources</a>
+        <a href="#ressources" id="nav-etudes">Études & Ressources</a>
         <a href="#accompagnement">Accompagnement</a>
         <a class="btn-contact" href="contact.html">Contact</a>
       </nav>
@@ -292,8 +322,31 @@ footer{
 
   <section class="hero">
     <div class="hero-carte">
-      <div class="badge-maj" id="maj">Mis à jour le 21 déc. 2026</div>
-      <h1>Trouvez un emploi au Canada, puis suivez les bonnes démarches</h1>
+      <div class="badge-maj" id="maj">Mis à jour le 1er janv. 2027</div>
+      <h1>Trouvez un emploi ou préparez vos études au Canada</h1>
+      <p class="hero-sous">Choisissez votre parcours ci-dessous, puis vérifiez toujours l’éligibilité sur les portails officiels.</p>
+
+      <div class="parcours-grille">
+        <a class="parcours-carte emploi" href="#offres" id="cta-emploi">
+          <span class="parcours-icone" aria-hidden="true">💼</span>
+          <span>
+            <span class="parcours-titre">Parcours Emploi & EIMT</span>
+            <span class="parcours-desc">Offres récentes, filtres par province et entreprises EIMT.</span>
+          </span>
+        </a>
+        <a class="parcours-carte etudes" href="#bloc-etudes" id="cta-etudes">
+          <span class="parcours-icone" aria-hidden="true">🎓</span>
+          <span>
+            <span class="parcours-titre">Parcours Études & Admissions</span>
+            <span class="parcours-desc">Universités, équivalence de diplômes (EDE) et dossiers.</span>
+          </span>
+        </a>
+      </div>
+
+      <p class="alerte-anti-arnaque">
+        <strong>À retenir :</strong> Aucun employeur canadien n’a le droit de vous faire payer pour une offre d’emploi ou une EIMT. Service indépendant, non affilié au gouvernement du Canada.
+      </p>
+
       <div class="hero-recherche">
         <input id="recherche" type="search" placeholder="Métier, ville, employeur ou mot-clé…">
         <select id="province" aria-label="Province">
@@ -303,6 +356,11 @@ footer{
           <option value="">Toutes les sources</option>
           <option value="Guichet-Emplois">Guichet-Emplois</option>
           <option value="Adzuna">Adzuna</option>
+        </select>
+        <select id="ouverture" aria-label="Ouverture internationale">
+          <option value="">Tous les statuts</option>
+          <option value="intl">Ouvert international</option>
+          <option value="eimt">Employeurs EIMT</option>
         </select>
         <button id="btn-chercher" class="btn-chercher" type="button">Chercher</button>
       </div>
@@ -321,7 +379,7 @@ footer{
       </div>
 
       <div id="panel-offres">
-        <p class="explication-onglet">Postes ouverts publiés récemment sur des portails publics au Canada.</p>
+        <p class="explication-onglet">Postes ouverts publiés récemment sur des portails publics au Canada. Vérifiez la mention « Canadiens et candidats internationaux » sur l’annonce d’origine.</p>
         <p id="compteur" class="compteur"></p>
         <ul id="liste" class="grille-offres"></ul>
         <button id="plus" class="btn-plus" type="button">Afficher plus (20)</button>
@@ -371,6 +429,7 @@ footer{
             <span>Délai : à confirmer</span>
             <span>• Prix : sur devis</span>
           </div>
+          <!-- Remplace par https://wa.me/1819XXXXXXX?text=... pour activer WhatsApp direct -->
           <a class="btn-primaire" href="contact.html?service=cv">Demander ce service</a>
         </article>
 
@@ -391,7 +450,7 @@ footer{
     </section>
 
     <section id="ressources" class="bloc" aria-labelledby="titre-res">
-      <h2 id="titre-res" class="bloc-titre">Ressources officielles</h2>
+      <h2 id="titre-res" class="bloc-titre">Ressources officielles (Emploi & Études)</h2>
       <p class="bloc-sous">Liens directs vers les sites gouvernementaux et organismes reconnus.</p>
       <div class="accordeon-liste">
         <details class="acc">
@@ -415,7 +474,7 @@ footer{
           </div>
         </details>
 
-        <details class="acc">
+        <details id="bloc-etudes" class="acc">
           <summary>Études au Québec et au Canada (+ universités) <span class="tag-officiel">Site officiel ↗</span></summary>
           <div class="acc-contenu">
             <p>Consultez les conditions officielles pour étudier au Canada et explorez la liste des universités canadiennes.</p>
@@ -465,7 +524,7 @@ footer{
         <div>
           <p class="footer-titre">Malkia emploi</p>
           <p class="footer-desc">
-            Sources : Guichet-Emplois, Adzuna, Emploi et Développement social Canada. <span id="footer-maj">Mis à jour le 21 déc. 2026.</span>
+            Sources : Guichet-Emplois, Adzuna, Emploi et Développement social Canada. <span id="footer-maj">Mis à jour le 1er janv. 2027.</span>
           </p>
         </div>
         <div class="reseaux">
@@ -493,6 +552,12 @@ BTN_MENU?.addEventListener("click", () => {
   const ouvert = NAV_LIENS.classList.toggle("ouvert");
   BTN_MENU.setAttribute("aria-expanded", ouvert ? "true" : "false");
 });
+NAV_LIENS?.querySelectorAll("a").forEach(lien => {
+  lien.addEventListener("click", () => {
+    NAV_LIENS.classList.remove("ouvert");
+    BTN_MENU?.setAttribute("aria-expanded", "false");
+  });
+});
 
 const MAJ_EL = document.getElementById("maj");
 const FOOTER_MAJ = document.getElementById("footer-maj");
@@ -502,6 +567,7 @@ const PLUS_BTN = document.getElementById("plus");
 const RECHERCHE_EL = document.getElementById("recherche");
 const PROVINCE_EL = document.getElementById("province");
 const SOURCE_EL = document.getElementById("source");
+const OUVERTURE_EL = document.getElementById("ouverture");
 const BTN_CHERCHER = document.getElementById("btn-chercher");
 
 const TAB_OFFRES = document.getElementById("tab-offres");
@@ -540,6 +606,10 @@ function extraireOffres(data) {
   return [];
 }
 
+function estOuvertInternational(job) {
+  return Boolean(job.international || job.open_to_international || /international/i.test(String(job.eligibility || "")));
+}
+
 function remplirProvinces(offres) {
   const provinces = [...new Set(offres.map(j => j.province).filter(Boolean))].sort();
   PROVINCE_EL.innerHTML = '<option value="">Toutes les provinces</option>';
@@ -554,12 +624,14 @@ function remplirProvinces(offres) {
 function appliquerFiltres() {
   const q = (RECHERCHE_EL.value || "").trim().toLowerCase();
   const prov = PROVINCE_EL.value || "";
-
   const source = SOURCE_EL.value;
+  const ouverture = OUVERTURE_EL.value;
 
   const filtre = (job) => {
     if (source && job.source !== source) return false;
     if (prov && job.province !== prov) return false;
+    if (ouverture === "intl" && !estOuvertInternational(job)) return false;
+    if (ouverture === "eimt" && !Boolean(job.eimt_employer)) return false;
     if (!q) return true;
     const texte = [
       job.title, job.employer, job.city, job.province,
@@ -586,11 +658,13 @@ function rendreOffres(reset = false) {
     const employeur = job.employer && job.employer !== "NA" ? escapeHtml(job.employer) : "";
     const lieu = escapeHtml([job.city, job.province].filter(Boolean).join(", "));
     const meta = [employeur, lieu || "Canada", job.date ? escapeHtml(job.date) : ""].filter(Boolean).join(" • ");
+    const intlBadge = estOuvertInternational(job) ? `<span class="badge intl">Candidats internationaux</span>` : "";
     li.innerHTML = `
       <div>
         <h3>${escapeHtml(job.title || "Poste sans titre")}</h3>
         <p class="meta">${meta}</p>
         <div class="badges">
+          ${intlBadge}
           ${job.salary ? `<span class="badge salaire">${escapeHtml(job.salary)}</span>` : ""}
           ${job.source ? `<span class="badge">${escapeHtml(job.source)}</span>` : ""}
           ${job.keyword ? `<span class="badge">${escapeHtml(job.keyword)}</span>` : ""}
@@ -644,6 +718,10 @@ function activerOnglet(nom) {
 
 document.getElementById("nav-eimt")?.addEventListener("click", () => activerOnglet("eimt"));
 document.getElementById("cta-eimt")?.addEventListener("click", () => activerOnglet("eimt"));
+document.getElementById("cta-etudes")?.addEventListener("click", () => {
+  const bloc = document.getElementById("bloc-etudes");
+  if (bloc) bloc.open = true;
+});
 TAB_OFFRES.addEventListener("click", () => { activerOnglet("offres"); history.replaceState(null, "", "#offres"); });
 TAB_EIMT.addEventListener("click", () => { activerOnglet("eimt"); history.replaceState(null, "", "#employeurs"); });
 PLUS_BTN.addEventListener("click", () => rendreOffres(false));
@@ -651,6 +729,10 @@ EIMT_PLUS_BTN.addEventListener("click", () => rendreEimt(false));
 RECHERCHE_EL.addEventListener("input", appliquerFiltres);
 PROVINCE_EL.addEventListener("change", appliquerFiltres);
 SOURCE_EL.addEventListener("change", appliquerFiltres);
+OUVERTURE_EL.addEventListener("change", () => {
+  if (OUVERTURE_EL.value === "eimt") activerOnglet("eimt");
+  appliquerFiltres();
+});
 BTN_CHERCHER.addEventListener("click", () => {
   appliquerFiltres();
   document.getElementById("offres").scrollIntoView({ behavior: "smooth" });
