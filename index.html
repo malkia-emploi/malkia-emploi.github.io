@@ -11,6 +11,7 @@
   --marine:#122338;--trait:#dfe4ea;--badge:#eef1f4;
   --ok:#156a3a;--ok-fond:#e4f3ea;
   --ambre:#9a5b13;--ambre-fond:#fdf3e4;
+  --bleu:#1b4f72;--bleu-fond:#e4eff7;
   --etudes:#0f6b64;--etudes-fond:#e3f4f2;
   --ombre:0 10px 28px rgba(18,35,56,.07);
   color-scheme:light dark
@@ -22,6 +23,7 @@
     --marine:#09111b;--trait:#26384b;--badge:#1d2e40;
     --ok:#6ee7a0;--ok-fond:rgba(110,231,160,.14);
     --ambre:#f3b562;--ambre-fond:rgba(243,181,98,.15);
+    --bleu:#7cc4fa;--bleu-fond:rgba(124,196,250,.15);
     --etudes:#5eead4;--etudes-fond:rgba(94,234,212,.14);
     --ombre:0 12px 30px rgba(0,0,0,.38)
   }
@@ -95,7 +97,7 @@ h1{
   line-height:1.15;letter-spacing:-.02em;max-width:26ch;color:var(--marine)
 }
 @media (prefers-color-scheme:dark){h1{color:var(--texte)}}
-.hero-sous{margin:0 0 18px;color:var(--doux);font-size:.98rem;max-width:60ch}
+.hero-sous{margin:0 0 18px;color:var(--doux);font-size:.98rem;max-width:62ch}
 .parcours-grille{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
 @media (max-width:740px){.parcours-grille{grid-template-columns:1fr}}
 .parcours-carte{
@@ -118,9 +120,9 @@ h1{
   background:var(--ambre-fond);color:var(--ambre);font-size:.88rem;font-weight:500
 }
 
-/* Recherche unique + Province + Source */
-.hero-recherche{display:grid;grid-template-columns:1fr 185px 185px auto;gap:10px;margin-bottom:12px}
-@media (max-width:820px){.hero-recherche{grid-template-columns:1fr}}
+/* Recherche épurée */
+.hero-recherche{display:grid;grid-template-columns:1fr 200px auto;gap:10px;margin-bottom:12px}
+@media (max-width:740px){.hero-recherche{grid-template-columns:1fr}}
 input,select,button{
   font:inherit;color:var(--texte);background:var(--fond);
   border:1px solid var(--trait);border-radius:11px;padding:12px 14px;min-height:46px;outline:none
@@ -128,7 +130,7 @@ input,select,button{
 input:focus,select:focus{border-color:var(--marine)}
 .btn-chercher{background:var(--accent);color:#fff;border:none;font-weight:600;padding:12px 22px;cursor:pointer}
 .btn-chercher:hover{background:var(--accent-fonce)}
-.lien-externe-discret{font-size:.88rem;color:var(--doux)}
+.lien-externe-discret{font-size:.9rem;color:var(--doux)}
 .lien-externe-discret a{color:var(--ok)}
 
 /* Sections */
@@ -138,40 +140,53 @@ section.bloc{margin-top:40px}
 @media (prefers-color-scheme:dark){.bloc-titre{color:var(--texte)}}
 .bloc-sous{margin:0 0 16px;color:var(--doux);font-size:.95rem}
 
-/* Domaines & Bandeau */
-.domaines-barre{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+/* Bloc Guichet-Emplois EIMT & Secteurs */
+.guichet-box{
+  background:var(--carte);border:1px solid var(--trait);border-radius:16px;
+  padding:18px 20px;margin:0 0 16px
+}
+.guichet-top{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:12px
+}
+.guichet-titre{margin:0;font-size:1.05rem;font-weight:700;color:var(--marine)}
+@media (prefers-color-scheme:dark){.guichet-titre{color:var(--texte)}}
+.guichet-note{margin:2px 0 0;font-size:.88rem;color:var(--doux)}
+.btn-etrangers{
+  display:inline-flex;align-items:center;min-height:42px;padding:9px 16px;border-radius:10px;
+  background:var(--ok-fond);color:var(--ok);font-size:.9rem;font-weight:700;text-decoration:none
+}
+.btn-etrangers:hover{text-decoration:underline}
+
+.domaines-barre{display:flex;flex-wrap:wrap;gap:8px}
 .domaine-pill{
-  border:1px solid var(--trait);background:var(--carte);color:var(--texte);
+  border:1px solid var(--trait);background:var(--fond);color:var(--texte);
   border-radius:999px;padding:8px 14px;min-height:40px;font-size:.88rem;font-weight:600;cursor:pointer
 }
 .domaine-pill.actif{background:var(--marine);color:#fff;border-color:var(--marine)}
 @media (prefers-color-scheme:dark){.domaine-pill.actif{background:var(--accent);border-color:var(--accent)}}
 
-.domaine-focus{
-  display:none;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  padding:14px 16px;margin:0 0 14px;border-radius:14px;background:var(--carte);border:1px solid var(--trait)
-}
-.domaine-focus.actif{display:flex}
-.domaine-focus-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.btn-etrangers{
-  display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;
-  background:var(--ok-fond);color:var(--ok);font-size:.88rem;font-weight:600;text-decoration:none
-}
 .btn-reset{
   background:transparent;border:1px solid var(--trait);color:var(--doux);
   padding:8px 12px;min-height:40px;border-radius:9px;cursor:pointer;font-size:.86rem;font-weight:600
 }
 
-/* Onglets */
+/* Barre onglets + filtre statut EIMT */
+.barre-outils{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:10px
+}
 .onglets{
   display:inline-flex;flex-wrap:wrap;gap:6px;padding:6px;
-  background:var(--carte);border:1px solid var(--trait);border-radius:14px;margin-bottom:10px
+  background:var(--carte);border:1px solid var(--trait);border-radius:14px
 }
 .onglet{
   font:inherit;font-weight:600;font-size:.94rem;padding:10px 16px;min-height:44px;
   border-radius:10px;border:none;background:transparent;color:var(--doux);cursor:pointer
 }
 .onglet.actif{background:var(--accent);color:#fff}
+.select-statut{min-height:44px;padding:8px 12px;font-size:.9rem;background:var(--carte)}
+
 .explication-onglet{margin:0 0 14px;color:var(--doux);font-size:.93rem}
 .compteur-barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
 .compteur{margin:0;font-size:.88rem;font-weight:600;color:var(--doux)}
@@ -190,7 +205,9 @@ ul.grille-offres h3{margin:0 0 4px;font-size:1.08rem}
 .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .badge{background:var(--badge);color:var(--texte);border-radius:999px;padding:4px 10px;font-size:.8rem}
 .badge.salaire{background:var(--ok-fond);color:var(--ok);font-weight:600}
-.badge.eimt{background:var(--ambre-fond);color:var(--ambre);font-weight:600}
+.badge.etranger{background:var(--bleu-fond);color:var(--bleu);font-weight:600}
+.badge.eimt-ok{background:var(--ok-fond);color:var(--ok);font-weight:600}
+.badge.eimt-encours{background:var(--ambre-fond);color:var(--ambre);font-weight:600}
 .carte-actions{
   padding-top:10px;border-top:1px solid var(--trait);
   display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px
@@ -256,14 +273,14 @@ footer{margin-top:48px;background:var(--marine);border-top:4px solid var(--accen
     <div class="hero-carte">
       <div class="badge-maj" id="maj">Actualisation en cours…</div>
       <h1>Trouvez un emploi ou préparez vos études au Canada</h1>
-      <p class="hero-sous">Un catalogue local pour explorer les pistes, puis vérifier l’éligibilité sur les portails officiels.</p>
+      <p class="hero-sous">Affichage strictement filtré sur les postes ouverts aux étrangers et les employeurs avec EIMT approuvée ou en cours.</p>
 
       <div class="parcours-grille">
         <a class="parcours-carte emploi" href="#offres">
           <span>💼</span>
           <span>
             <span class="parcours-titre">Emploi & EIMT</span>
-            <span class="parcours-desc">Offres récentes, domaines et employeurs EIMT.</span>
+            <span class="parcours-desc">Offres éligibles étrangers + employeurs EIMT approuvée/en cours.</span>
           </span>
         </a>
         <a class="parcours-carte etudes" href="#bloc-etudes" id="cta-etudes">
@@ -284,15 +301,10 @@ footer{margin-top:48px;background:var(--marine);border-top:4px solid var(--accen
         <select id="province" aria-label="Province">
           <option value="">Toutes les provinces</option>
         </select>
-        <select id="source" aria-label="Source">
-          <option value="">Toutes les sources</option>
-          <option value="guichet-emplois">Guichet-Emplois</option>
-          <option value="adzuna">Adzuna</option>
-        </select>
         <button id="btn-chercher" class="btn-chercher" type="button">Afficher les résultats</button>
       </div>
       <p class="lien-externe-discret">
-        Besoin du portail fédéral ? <a href="https://www.guichetemplois.gc.ca/" target="_blank" rel="noopener">Ouvrir Guichet-Emplois ↗</a>
+        Accès direct : <a id="hero-guichet-lien" href="https://www.guichetemplois.gc.ca/" target="_blank" rel="noopener">Guichet-Emplois (EIMT / étrangers) ↗</a>
       </p>
     </div>
   </section>
@@ -301,28 +313,33 @@ footer{margin-top:48px;background:var(--marine);border-top:4px solid var(--accen
     <section id="offres" aria-labelledby="titre-offres">
       <h2 id="titre-offres" class="bloc-titre">Offres d’emploi au Canada</h2>
 
-      <div id="domaines-barre" class="domaines-barre" aria-label="Filtrer par domaine d’emploi"></div>
-
-      <div id="domaine-focus" class="domaine-focus" role="region" aria-live="polite">
-        <div>
-          <strong id="domaine-focus-titre"></strong>
-          <span id="domaine-focus-meta" class="meta"></span>
-        </div>
-        <div class="domaine-focus-actions">
-          <a id="domaine-guichet-lien" class="btn-etrangers" href="https://www.guichetemplois.gc.ca/" target="_blank" rel="noopener">
-            Rechercher sur Guichet-Emplois ↗
+      <div class="guichet-box" aria-label="Guichet-Emplois par secteur">
+        <div class="guichet-top">
+          <div>
+            <h3 id="guichet-titre" class="guichet-titre">Guichet-Emplois — EIMT & recrutement international</h3>
+            <p id="guichet-note" class="guichet-note">Choisissez un secteur ci-dessous, puis ouvrez le lien externe et confirmez le filtre EIMT/étrangers sur Job Bank.</p>
+          </div>
+          <a id="guichet-lien-secteur" class="btn-etrangers" href="https://www.guichetemplois.gc.ca/" target="_blank" rel="noopener">
+            Ouvrir sur Guichet-Emplois ↗
           </a>
-          <button id="btn-reset-domaine" class="btn-reset" type="button">Réinitialiser</button>
         </div>
+        <div id="domaines-barre" class="domaines-barre" aria-label="Choisir un secteur d’emploi"></div>
       </div>
 
-      <div class="onglets" role="tablist" aria-label="Type de consultation">
-        <button id="tab-offres" class="onglet actif" type="button" role="tab" aria-selected="true">Offres</button>
-        <button id="tab-eimt" class="onglet" type="button" role="tab" aria-selected="false">Employeurs EIMT</button>
+      <div class="barre-outils">
+        <div class="onglets" role="tablist" aria-label="Type de consultation">
+          <button id="tab-offres" class="onglet actif" type="button" role="tab" aria-selected="true">Offres (étrangers / EIMT)</button>
+          <button id="tab-eimt" class="onglet" type="button" role="tab" aria-selected="false">Employeurs EIMT</button>
+        </div>
+        <select id="filtre-statut" class="select-statut" aria-label="Filtrer par statut EIMT">
+          <option value="">Tous les statuts EIMT</option>
+          <option value="approuvee">EIMT approuvée</option>
+          <option value="en_cours">EIMT en cours</option>
+        </select>
       </div>
 
       <div id="panel-offres">
-        <p class="explication-onglet">Catalogue local (les liens externes ouvrent une recherche à vérifier sur place).</p>
+        <p class="explication-onglet">Seules les offres marquées ouvertes aux étrangers (<code>open_to_foreign: true</code>) ou liées à une EIMT approuvée/en cours sont affichées.</p>
         <div class="compteur-barre">
           <p id="compteur" class="compteur"></p>
           <button id="btn-reset-filtres" class="btn-reset" type="button" hidden>Réinitialiser</button>
@@ -332,7 +349,7 @@ footer{margin-top:48px;background:var(--marine);border-top:4px solid var(--accen
       </div>
 
       <div id="panel-eimt" hidden>
-        <p class="explication-onglet">Autorisations EIMT connues (sans garantie de poste ouvert aujourd’hui).</p>
+        <p class="explication-onglet">Employeurs avec EIMT approuvée ou en cours dans votre catalogue (sans garantie de poste ouvert aujourd’hui).</p>
         <p id="eimt-compteur" class="compteur"></p>
         <ul id="eimt-liste" class="grille-offres"></ul>
         <button id="eimt-plus" class="btn-plus" type="button">Afficher plus (20)</button>
@@ -436,20 +453,19 @@ NAV_LIENS?.querySelectorAll("a").forEach(a => a.addEventListener("click", () => 
 const MAJ_EL = document.getElementById("maj");
 const FOOTER_MAJ = document.getElementById("footer-maj");
 const TITRE_OFFRES_EL = document.getElementById("titre-offres");
+const GUICHET_TITRE_EL = document.getElementById("guichet-titre");
+const GUICHET_NOTE_EL = document.getElementById("guichet-note");
+const GUICHET_LIEN_SECTEUR = document.getElementById("guichet-lien-secteur");
+const HERO_GUICHET_LIEN = document.getElementById("hero-guichet-lien");
 const COMPTEUR_EL = document.getElementById("compteur");
 const LISTE_EL = document.getElementById("liste");
 const PLUS_BTN = document.getElementById("plus");
 const RECHERCHE_EL = document.getElementById("recherche");
 const PROVINCE_EL = document.getElementById("province");
-const SOURCE_EL = document.getElementById("source");
+const FILTRE_STATUT_EL = document.getElementById("filtre-statut");
 const BTN_CHERCHER = document.getElementById("btn-chercher");
 const BTN_RESET_FILTRES = document.getElementById("btn-reset-filtres");
 const DOMAINES_BARRE = document.getElementById("domaines-barre");
-const DOMAINE_FOCUS = document.getElementById("domaine-focus");
-const DOMAINE_FOCUS_TITRE = document.getElementById("domaine-focus-titre");
-const DOMAINE_FOCUS_META = document.getElementById("domaine-focus-meta");
-const DOMAINE_GUICHET_LIEN = document.getElementById("domaine-guichet-lien");
-const BTN_RESET_DOMAINE = document.getElementById("btn-reset-domaine");
 const TAB_OFFRES = document.getElementById("tab-offres");
 const TAB_EIMT = document.getElementById("tab-eimt");
 const PANEL_OFFRES = document.getElementById("panel-offres");
@@ -458,47 +474,52 @@ const EIMT_LISTE_EL = document.getElementById("eimt-liste");
 const EIMT_COMPTEUR_EL = document.getElementById("eimt-compteur");
 const EIMT_PLUS_BTN = document.getElementById("eimt-plus");
 
-const DOMAINES_CONFIG = [
-  { id: "restauration", label: "Restauration & Cuisine", mots: ["cuisine", "cuisinier", "chef", "restaurant", "serveur", "hospitality", "food"] },
-  { id: "sante", label: "Santé", mots: ["santé", "infirm", "soins", "préposé", "health", "nurse", "care"] },
-  { id: "construction", label: "Construction", mots: ["construction", "charpent", "électric", "plomb", "soud", "chantier"] },
-  { id: "transport", label: "Transport & Logistique", mots: ["transport", "chauffeur", "camion", "entrepôt", "logist", "truck", "driver"] },
-  { id: "commerce", label: "Commerce & Service", mots: ["commerce", "vente", "caiss", "service", "retail", "client"] },
-  { id: "tech", label: "TI & Bureau", mots: ["informatique", "développeur", "bureau", "admin", "comptab", "software", "it"] }
+const SECTEURS_CONFIG = [
+  { id: "restauration", label: "Restauration & Cuisine", termeGuichet: "cuisine restaurant", mots: ["cuisine", "cuisinier", "chef", "restaurant", "serveur", "hospitality", "food"] },
+  { id: "sante", label: "Santé", termeGuichet: "soins santé infirmier", mots: ["santé", "infirm", "soins", "préposé", "health", "nurse", "care"] },
+  { id: "construction", label: "Construction", termeGuichet: "construction charpentier", mots: ["construction", "charpent", "électric", "plomb", "soud", "chantier"] },
+  { id: "transport", label: "Transport & Logistique", termeGuichet: "chauffeur camion logistique", mots: ["transport", "chauffeur", "camion", "entrepôt", "logist", "truck", "driver"] },
+  { id: "commerce", label: "Commerce & Service", termeGuichet: "vente service client", mots: ["commerce", "vente", "caiss", "service", "retail", "client"] },
+  { id: "agriculture", label: "Agriculture & Agroalimentaire", termeGuichet: "agriculture ferme", mots: ["agricol", "ferme", "récolte", "agro", "farm", "harvest"] },
+  { id: "tech", label: "TI & Bureau", termeGuichet: "informatique administration", mots: ["informatique", "développeur", "bureau", "admin", "comptab", "software", "it"] }
 ];
 
-let toutesLesOffres = [], offresFiltrees = [], affichees = 0;
+let offresAdmissibles = [], offresFiltrees = [], affichees = 0;
 let offresEimt = [], eimtFiltrees = [], afficheesEimt = 0;
-let domaineActifId = "";
+let secteurActifId = "";
 const PAR_PAGE = 20;
 
 const escapeHtml = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 const estUrlHttp = u => typeof u === "string" && /^https?:\/\//i.test(u.trim());
-const obtenirDomaine = id => DOMAINES_CONFIG.find(d => d.id === id) || null;
-const construireLienGuichet = terme => {
-  const q = (terme || RECHERCHE_EL.value || "").trim();
-  return q ? `https://www.jobbank.gc.ca/jobsearch/jobsearch?${new URLSearchParams({ searchstring: q })}` : "https://www.guichetemplois.gc.ca/";
-};
+const obtenirSecteur = id => SECTEURS_CONFIG.find(d => d.id === id) || null;
 
-function normaliserSource(val) {
-  const s = String(val ?? "").trim().toLowerCase();
-  if (!s) return "";
-  if (s.includes("guichet") || s.includes("jobbank") || s.includes("job bank")) return "guichet-emplois";
-  if (s.includes("adzuna")) return "adzuna";
-  return s;
+function normaliserStatutEimt(job) {
+  const brut = String(job?.eimt_status ?? "").trim().toLowerCase();
+  if (["approuvee", "approuvé", "approved", "positive"].includes(brut)) return "approuvee";
+  if (["en_cours", "en cours", "pending", "in_progress"].includes(brut)) return "en_cours";
+  if (job?.eimt_employer) return "approuvee";
+  return "";
 }
 
-function libelleSource(cle) {
-  if (cle === "guichet-emplois") return "Guichet-Emplois";
-  if (cle === "adzuna") return "Adzuna";
-  return cle;
+function estAdmissibleEtrangers(job) {
+  return Boolean(job?.open_to_foreign) || Boolean(normaliserStatutEimt(job));
 }
 
-function remplirSources(offres) {
-  const cles = [...new Set(offres.map(j => normaliserSource(j.source)).filter(Boolean))].sort();
-  const base = cles.length ? cles : ["guichet-emplois", "adzuna"];
-  SOURCE_EL.innerHTML = '<option value="">Toutes les sources</option>' +
-    base.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(libelleSource(c))}</option>`).join("");
+function badgesStatutHtml(job) {
+  const statut = normaliserStatutEimt(job);
+  const parts = [];
+  if (statut === "approuvee") parts.push('<span class="badge eimt-ok">EIMT approuvée</span>');
+  if (statut === "en_cours") parts.push('<span class="badge eimt-encours">EIMT en cours</span>');
+  if (job?.open_to_foreign) parts.push('<span class="badge etranger">Ouvert aux étrangers</span>');
+  if (job?.salary) parts.push(`<span class="badge salaire">${escapeHtml(job.salary)}</span>`);
+  return parts.join("");
+}
+
+function construireLienGuichet(secteur) {
+  const qLibre = (RECHERCHE_EL.value || "").trim();
+  const terme = [secteur?.termeGuichet || "", qLibre].filter(Boolean).join(" ").trim();
+  if (!terme) return "https://www.guichetemplois.gc.ca/";
+  return `https://www.jobbank.gc.ca/jobsearch/jobsearch?${new URLSearchParams({ searchstring: terme })}`;
 }
 
 function formaterDate(iso) {
@@ -506,83 +527,98 @@ function formaterDate(iso) {
   return isNaN(d) ? iso : d.toLocaleDateString("fr-CA", { day: "numeric", month: "long", year: "numeric", timeZone: "America/Toronto" });
 }
 
-function rendreDomainesInitial() {
+function rendreSecteursInitial() {
   DOMAINES_BARRE.innerHTML = "";
   const add = (id, label, actif) => {
     const b = document.createElement("button");
     b.type = "button";
-    b.dataset.domaine = id;
+    b.dataset.secteur = id;
     b.className = `domaine-pill${actif ? " actif" : ""}`;
     b.textContent = label;
     b.addEventListener("click", () => {
-      selectionnerDomaine(id);
-      if (id) document.getElementById("offres")?.scrollIntoView({ behavior: "smooth" });
+      selectionnerSecteur(id);
+      document.getElementById("offres")?.scrollIntoView({ behavior: "smooth" });
     });
     DOMAINES_BARRE.appendChild(b);
   };
-  add("", "Tous les domaines", domaineActifId === "");
-  DOMAINES_CONFIG.forEach(d => add(d.id, d.label, domaineActifId === d.id));
+  add("", "Tous les secteurs", secteurActifId === "");
+  SECTEURS_CONFIG.forEach(d => add(d.id, d.label, secteurActifId === d.id));
 }
 
 function majPilules() {
-  DOMAINES_BARRE.querySelectorAll("button[data-domaine]").forEach(b => {
-    b.classList.toggle("actif", b.dataset.domaine === domaineActifId);
+  DOMAINES_BARRE.querySelectorAll("button[data-secteur]").forEach(b => {
+    b.classList.toggle("actif", b.dataset.secteur === secteurActifId);
   });
 }
 
-function selectionnerDomaine(id) {
-  domaineActifId = obtenirDomaine(id) ? id : "";
+function selectionnerSecteur(id) {
+  secteurActifId = obtenirSecteur(id) ? id : "";
   majPilules();
-  history.replaceState(null, "", domaineActifId ? `#domaine=${encodeURIComponent(domaineActifId)}` : "#offres");
+  history.replaceState(null, "", secteurActifId ? `#secteur=${encodeURIComponent(secteurActifId)}` : "#offres");
   appliquerFiltres();
 }
 
 function reinitialiserTout() {
-  domaineActifId = "";
+  secteurActifId = "";
   RECHERCHE_EL.value = "";
   PROVINCE_EL.value = "";
-  SOURCE_EL.value = "";
+  if (FILTRE_STATUT_EL) FILTRE_STATUT_EL.value = "";
   majPilules();
   history.replaceState(null, "", "#offres");
   appliquerFiltres();
 }
 
+function majLiensGuichet(secteur) {
+  const url = construireLienGuichet(secteur);
+  if (HERO_GUICHET_LIEN) HERO_GUICHET_LIEN.href = url;
+  if (GUICHET_LIEN_SECTEUR) {
+    GUICHET_LIEN_SECTEUR.href = url;
+    GUICHET_LIEN_SECTEUR.textContent = secteur
+      ? `Guichet-Emplois : ${secteur.label} ↗`
+      : "Ouvrir Guichet-Emplois (EIMT / étrangers) ↗";
+  }
+  if (GUICHET_TITRE_EL) {
+    GUICHET_TITRE_EL.textContent = secteur
+      ? `Guichet-Emplois — ${secteur.label} (EIMT & étrangers)`
+      : "Guichet-Emplois — EIMT & recrutement international";
+  }
+  if (GUICHET_NOTE_EL) {
+    GUICHET_NOTE_EL.textContent = secteur
+      ? `Lien externe préparé pour le secteur « ${secteur.label} » (confirmez le filtre EIMT/étrangers sur Job Bank).`
+      : "Choisissez un secteur ci-dessous, puis ouvrez le lien externe et confirmez le filtre EIMT/étrangers sur Job Bank.";
+  }
+}
+
 function appliquerFiltres() {
   const q = (RECHERCHE_EL.value || "").trim().toLowerCase();
   const prov = PROVINCE_EL.value || "";
-  const source = normaliserSource(SOURCE_EL?.value);
-  const dom = obtenirDomaine(domaineActifId);
+  const statutRequis = FILTRE_STATUT_EL?.value || "";
+  const secteur = obtenirSecteur(secteurActifId);
 
-  const filtre = job => {
-    if (source && normaliserSource(job.source) !== source) return false;
+  const filtreCommun = job => {
     if (prov && job.province !== prov) return false;
-    if (dom && !dom.mots.some(m => [job.domain, job.keyword, job.title].filter(Boolean).join(" ").toLowerCase().includes(m))) return false;
+    if (statutRequis && normaliserStatutEimt(job) !== statutRequis) return false;
+    if (secteur && !secteur.mots.some(m => [job.domain, job.keyword, job.title].filter(Boolean).join(" ").toLowerCase().includes(m))) return false;
     if (!q) return true;
     return [job.title, job.employer, job.city, job.province, job.domain, job.keyword, job.source].filter(Boolean).join(" ").toLowerCase().includes(q);
   };
 
-  offresFiltrees = toutesLesOffres.filter(filtre);
-  eimtFiltrees = offresEimt.filter(filtre);
+  offresFiltrees = offresAdmissibles.filter(filtreCommun);
+  eimtFiltrees = offresEimt.filter(filtreCommun);
 
-  TITRE_OFFRES_EL.textContent = dom ? `Offres d’emploi — ${dom.label}` : "Offres d’emploi au Canada";
-  DOMAINE_FOCUS.classList.toggle("actif", Boolean(dom));
-  if (dom) {
-    DOMAINE_FOCUS_TITRE.textContent = `Domaine : ${dom.label}`;
-    DOMAINE_FOCUS_META.textContent = ` — ${offresFiltrees.length} offre(s) · ${eimtFiltrees.length} EIMT`;
-    DOMAINE_GUICHET_LIEN.textContent = `Rechercher « ${dom.label} » sur Guichet-Emplois ↗`;
-    DOMAINE_GUICHET_LIEN.href = construireLienGuichet(dom.label);
-  }
+  TITRE_OFFRES_EL.textContent = secteur ? `Offres d’emploi — ${secteur.label}` : "Offres d’emploi au Canada";
+  majLiensGuichet(secteur);
 
-  BTN_RESET_FILTRES.hidden = !(q || prov || source || dom);
-  COMPTEUR_EL.textContent = `${offresFiltrees.length} offre(s) trouvée(s)`;
-  EIMT_COMPTEUR_EL.textContent = `${eimtFiltrees.length} employeur(s) / offre(s) EIMT`;
+  BTN_RESET_FILTRES.hidden = !(q || prov || statutRequis || secteur);
+  COMPTEUR_EL.textContent = `${offresFiltrees.length} offre(s) admissible(s)`;
+  EIMT_COMPTEUR_EL.textContent = `${eimtFiltrees.length} employeur(s) EIMT`;
   rendreOffres(true);
   rendreEimt(true);
 }
 
 function carteVide(el) {
-  const dom = obtenirDomaine(domaineActifId);
-  el.innerHTML = `<li class="etat-vide"><div><h3>Aucune offre locale</h3><p class="meta">Réinitialisez ou ouvrez Guichet-Emplois.</p></div><div class="carte-actions" style="justify-content:center"><a class="btn-etrangers" href="${escapeHtml(construireLienGuichet(dom ? dom.label : ""))}" target="_blank" rel="noopener">Guichet-Emplois ↗</a></div></li>`;
+  const secteur = obtenirSecteur(secteurActifId);
+  el.innerHTML = `<li class="etat-vide"><div><h3>Aucune offre correspondante</h3><p class="meta">Vérifiez vos statuts EIMT ou ouvrez Guichet-Emplois.</p></div><div class="carte-actions" style="justify-content:center"><a class="btn-etrangers" href="${escapeHtml(construireLienGuichet(secteur))}" target="_blank" rel="noopener">Guichet-Emplois ↗</a></div></li>`;
 }
 
 function rendreOffres(reset = false) {
@@ -592,7 +628,7 @@ function rendreOffres(reset = false) {
     const li = document.createElement("li");
     const emp = job.employer && job.employer !== "NA" ? escapeHtml(job.employer) : "";
     const lieu = escapeHtml([job.city, job.province].filter(Boolean).join(", ") || "Canada");
-    li.innerHTML = `<div><h3>${escapeHtml(job.title || "Poste sans titre")}</h3><p class="meta">${[emp, lieu, job.date ? escapeHtml(job.date) : ""].filter(Boolean).join(" • ")}</p><div class="badges">${job.salary ? `<span class="badge salaire">${escapeHtml(job.salary)}</span>` : ""}${job.source ? `<span class="badge">${escapeHtml(job.source)}</span>` : ""}</div></div><div class="carte-actions">${estUrlHttp(job.url) ? `<a href="${escapeHtml(job.url)}" target="_blank" rel="noopener">Voir l’offre →</a>` : `<span class="lien-indispo">Lien indisponible</span>`}</div>`;
+    li.innerHTML = `<div><h3>${escapeHtml(job.title || "Poste sans titre")}</h3><p class="meta">${[emp, lieu, job.date ? escapeHtml(job.date) : ""].filter(Boolean).join(" • ")}</p><div class="badges">${badgesStatutHtml(job)}</div></div><div class="carte-actions">${estUrlHttp(job.url) ? `<a href="${escapeHtml(job.url)}" target="_blank" rel="noopener">Voir l’offre →</a>` : `<span class="lien-indispo">Lien indisponible</span>`}</div>`;
     LISTE_EL.appendChild(li);
   }
   affichees += Math.min(PAR_PAGE, offresFiltrees.length - affichees);
@@ -606,7 +642,7 @@ function rendreEimt(reset = false) {
     const li = document.createElement("li");
     const emp = escapeHtml(job.employer && job.employer !== "NA" ? job.employer : "Employeur non précisé");
     const lieu = escapeHtml([job.city, job.province].filter(Boolean).join(", ") || "Canada");
-    li.innerHTML = `<div><h3>${escapeHtml(job.title || "Employeur EIMT")}</h3><p class="meta">${emp} — ${lieu}</p><div class="badges"><span class="badge eimt">EIMT</span>${job.salary ? `<span class="badge salaire">${escapeHtml(job.salary)}</span>` : ""}</div></div><div class="carte-actions">${estUrlHttp(job.url) ? `<a href="${escapeHtml(job.url)}" target="_blank" rel="noopener">Voir l’offre →</a>` : `<span class="lien-indispo">Lien indisponible</span>`}</div>`;
+    li.innerHTML = `<div><h3>${escapeHtml(job.title || "Employeur EIMT")}</h3><p class="meta">${emp} — ${lieu}</p><div class="badges">${badgesStatutHtml(job)}</div></div><div class="carte-actions">${estUrlHttp(job.url) ? `<a href="${escapeHtml(job.url)}" target="_blank" rel="noopener">Voir l’offre →</a>` : `<span class="lien-indispo">Lien indisponible</span>`}</div>`;
     EIMT_LISTE_EL.appendChild(li);
   }
   afficheesEimt += Math.min(PAR_PAGE, eimtFiltrees.length - afficheesEimt);
@@ -622,21 +658,20 @@ function activerOnglet(nom) {
 }
 
 document.getElementById("cta-etudes")?.addEventListener("click", () => { const b = document.getElementById("bloc-etudes"); if (b) b.open = true; });
-BTN_RESET_DOMAINE?.addEventListener("click", () => selectionnerDomaine(""));
 BTN_RESET_FILTRES?.addEventListener("click", reinitialiserTout);
 TAB_OFFRES.addEventListener("click", () => activerOnglet("offres"));
 TAB_EIMT.addEventListener("click", () => activerOnglet("eimt"));
+FILTRE_STATUT_EL?.addEventListener("change", appliquerFiltres);
 PLUS_BTN.addEventListener("click", () => rendreOffres(false));
 EIMT_PLUS_BTN.addEventListener("click", () => rendreEimt(false));
 RECHERCHE_EL.addEventListener("input", appliquerFiltres);
 PROVINCE_EL.addEventListener("change", appliquerFiltres);
-SOURCE_EL.addEventListener("change", appliquerFiltres);
 BTN_CHERCHER.addEventListener("click", () => { appliquerFiltres(); document.getElementById("offres").scrollIntoView({ behavior: "smooth" }); });
 
 async function chargerOffres() {
-  const m = location.hash.match(/^#domaine=([a-z0-9_-]+)$/i);
-  if (m && obtenirDomaine(m[1])) domaineActifId = m[1];
-  rendreDomainesInitial();
+  const m = location.hash.match(/^#secteur=([a-z0-9_-]+)$/i);
+  if (m && obtenirSecteur(m[1])) secteurActifId = m[1];
+  rendreSecteursInitial();
   try {
     const res = await fetch("./jobs.json", { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -646,11 +681,11 @@ async function chargerOffres() {
       MAJ_EL.textContent = `Mis à jour le ${s}`;
       FOOTER_MAJ.textContent = `Mis à jour le ${s}.`;
     } else MAJ_EL.textContent = "Catalogue local";
-    toutesLesOffres = Array.isArray(data) ? data : (data?.jobs || []);
-    offresEimt = toutesLesOffres.filter(j => Boolean(j.eimt_employer));
-    const provs = [...new Set(toutesLesOffres.map(j => j.province).filter(Boolean))].sort();
+    const toutes = Array.isArray(data) ? data : (data?.jobs || []);
+    offresAdmissibles = toutes.filter(estAdmissibleEtrangers);
+    offresEimt = toutes.filter(j => Boolean(normaliserStatutEimt(j)));
+    const provs = [...new Set(offresAdmissibles.map(j => j.province).filter(Boolean))].sort();
     PROVINCE_EL.innerHTML = '<option value="">Toutes les provinces</option>' + provs.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
-    remplirSources(toutesLesOffres);
     appliquerFiltres();
   } catch (err) {
     MAJ_EL.textContent = "Catalogue indisponible";
