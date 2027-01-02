@@ -62,8 +62,7 @@ textarea{min-height:140px;resize:vertical}
 .checklist{display:grid;gap:8px}
 .checklist label{display:flex;align-items:flex-start;gap:10px;background:var(--fond);border:1px solid var(--trait);border-radius:12px;padding:12px;font-weight:500;cursor:pointer}
 .checklist input{min-height:20px;width:20px;margin:2px 0 0;flex:0 0 auto}
-.verrouille .contenu-payant{filter:blur(5px);user-select:none;pointer-events:none;max-height:300px;overflow:hidden}
-.badge{display:inline-flex;padding:4px 10px;border-radius:999px;background:var(--badge);font-size:.82rem;font-weight:700}
+.badge{display:inline-flex;padding:4px 10px;border-radius:999px;background:var(--ok-fond);color:var(--ok);font-size:.82rem;font-weight:700}
 .liens{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
 .liens a{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none}
 .liens a:hover{text-decoration:underline}
@@ -73,8 +72,7 @@ details.faq summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;
 code{background:var(--badge);padding:2px 6px;border-radius:6px;font-size:.86em}
 .fab-whatsapp{position:fixed;right:14px;bottom:14px;z-index:60;background:#157a42;color:#fff;font-weight:700;padding:11px 16px;min-height:46px;display:inline-flex;align-items:center;border-radius:999px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.24)}
 @media print{
-  .topbar,.fab-whatsapp,.actions,#bloc-deblocage,.sommaire{display:none!important}
-  .verrouille .contenu-payant{filter:none;max-height:none;overflow:visible}
+  .topbar,.fab-whatsapp,.actions,.sommaire{display:none!important}
   body{background:#fff;color:#000}
   .carte{box-shadow:none;break-inside:avoid}
 }
@@ -92,16 +90,15 @@ code{background:var(--badge);padding:2px 6px;border-radius:6px;font-size:.86em}
     </div>
   </header>
 
-  <main id="app" class="verrouille">
+  <main id="app">
     <section class="carte">
-      <span class="badge" id="statut-acces">Aperçu + Guide complet interactif</span>
+      <span class="badge">Accès complet ouvert — Édition validation</span>
       <h1>Étudier en français au Canada : guide complet de A à Z</h1>
-      <p class="doux">Conçu comme votre seul outil : comprendre le système, choisir l’école selon vos notes, cibler les bourses, préparer les documents et l’immigration, voyager, vous loger, ouvrir votre banque et éviter les angles morts.</p>
-      <p class="alerte"><strong>Cadre d’orientation :</strong> Les règles d’immigration, de bourses et de frais évoluent. Aucun paiement ne garantit une admission ni un visa ; vérifiez toujours sur Canada.ca, Québec.ca et auprès de l’établissement.</p>
-      <div class="actions" id="bloc-deblocage">
-        <a class="btn btn-primaire" href="contact.html?offre=guide-etudes">Obtenir l’accès complet ↗</a>
-        <button class="btn btn-secondaire" type="button" id="btn-code">J’ai un code d’accès</button>
-        <button class="btn btn-secondaire" type="button" onclick="window.print()">Imprimer / PDF</button>
+      <p class="doux">Outil interactif complet pour francophones (Québec et hors Québec) : comprendre le système, cibler les bourses selon vos réponses, évaluer les programmes selon vos notes, préparer les documents et l’immigration, voyager, vous loger, ouvrir votre banque et éviter les angles morts.</p>
+      <p class="alerte"><strong>Cadre d’orientation :</strong> Les règles d’immigration, de bourses et de frais évoluent. Aucune démarche ne garantit une admission ni un visa ; vérifiez toujours sur Canada.ca, Québec.ca et auprès de l’établissement.</p>
+      <div class="actions">
+        <button class="btn btn-primaire" type="button" onclick="window.print()">Imprimer / Sauvegarder en PDF</button>
+        <a class="btn btn-secondaire" href="contact.html?offre=revue-dossier">Demander une revue de dossier ↗</a>
       </div>
       <nav class="sommaire" aria-label="Modules du guide">
         <a href="#systeme">1. Système</a>
@@ -137,7 +134,7 @@ code{background:var(--badge);padding:2px 6px;border-radius:6px;font-size:.86em}
     </section>
 
     <section class="carte" id="questionnaire">
-      <h2>2. Votre profil &amp; diagnostic (gratuit)</h2>
+      <h2>2. Votre profil &amp; diagnostic</h2>
       <div class="grille-3">
         <label>Destination francophone
           <select id="zone">
@@ -184,177 +181,161 @@ code{background:var(--badge);padding:2px 6px;border-radius:6px;font-size:.86em}
       </div>
     </section>
 
-    <div class="contenu-payant">
-      <section class="carte" id="resultats-bourses">
-        <h2>3. Bourses &amp; comment être informé</h2>
-        <div class="grille-2" id="liste-bourses"></div>
-        <div class="carte-item" style="margin-top:12px">
-          <strong>Veille active :</strong> créez une alerte sur le portail de bourses officiel, suivez la page « Bourses / Aide financière » des 3 écoles visées et vérifiez les appels de votre pays d’origine avant la clôture des admissions.
-        </div>
-        <div class="liens">
-          <a href="https://www.canada.ca/fr/services/finance/financementetudes/bourses.html" target="_blank" rel="noopener noreferrer">Portail Bourses (Canada.ca) ↗</a>
-          <a href="https://www.quebec.ca/education/etudier-quebec/aide-financiere-etudiants-internationaux/bourses-excellence-gouvernement-quebec" target="_blank" rel="noopener noreferrer">Bourses d’excellence (Québec) ↗</a>
-        </div>
-      </section>
+    <section class="carte" id="resultats-bourses">
+      <h2>3. Bourses &amp; comment être informé</h2>
+      <div class="grille-2" id="liste-bourses"></div>
+      <div class="carte-item" style="margin-top:12px">
+        <strong>Veille active :</strong> créez une alerte sur le portail de bourses officiel, suivez la page « Bourses / Aide financière » des 3 écoles visées et vérifiez les appels de votre pays d’origine avant la clôture des admissions.
+      </div>
+      <div class="liens">
+        <a href="https://www.canada.ca/fr/services/finance/financementetudes/bourses.html" target="_blank" rel="noopener noreferrer">Portail Bourses (Canada.ca) ↗</a>
+        <a href="https://www.quebec.ca/education/etudier-quebec/aide-financiere-etudiants-internationaux/bourses-excellence-gouvernement-quebec" target="_blank" rel="noopener noreferrer">Bourses d’excellence (Québec) ↗</a>
+      </div>
+    </section>
 
-      <section class="carte" id="resultats-programmes">
-        <h2>4. Programmes admissibles selon vos notes</h2>
-        <div class="grille-3" id="liste-programmes"></div>
-      </section>
+    <section class="carte" id="resultats-programmes">
+      <h2>4. Programmes admissibles selon vos notes</h2>
+      <div class="grille-3" id="liste-programmes"></div>
+    </section>
 
-      <section class="carte" id="documents">
-        <h2>5. Documents à fournir, nommage &amp; lettre d’intention</h2>
-        <div class="grille-2">
-          <div class="carte-item">
-            <h3>Dossier de base &amp; convention de nommage</h3>
-            <p class="doux">Passeport valide, relevés officiels, diplômes, CV, preuve de français si exigée. Traduction certifiée uniquement si hors FR/EN. Exemples : <code>Nom_Prenom_Passeport.pdf</code>, <code>Nom_Prenom_Releves.pdf</code>, <code>Nom_Prenom_Preuve_Fonds.pdf</code>.</p>
-          </div>
-          <div class="carte-item">
-            <h3>Pièges détectés sur votre profil</h3>
-            <div id="liste-pieges"></div>
-          </div>
+    <section class="carte" id="documents">
+      <h2>5. Documents à fournir, nommage &amp; lettre d’intention</h2>
+      <div class="grille-2">
+        <div class="carte-item">
+          <h3>Dossier de base &amp; convention de nommage</h3>
+          <p class="doux">Passeport valide, relevés officiels, diplômes, CV, preuve de français si exigée. Traduction certifiée uniquement si hors FR/EN. Exemples : <code>Nom_Prenom_Passeport.pdf</code>, <code>Nom_Prenom_Releves.pdf</code>, <code>Nom_Prenom_Preuve_Fonds.pdf</code>.</p>
         </div>
-        <div class="grille-3" style="margin-top:12px">
-          <label>Nom complet <input type="text" id="nom" placeholder="Ex. Nadia Diallo"></label>
-          <label>Programme visé <input type="text" id="prog" placeholder="Ex. Baccalauréat en informatique"></label>
-          <label>Objectif visé <input type="text" id="obj" placeholder="Ex. Analyste de données"></label>
+        <div class="carte-item">
+          <h3>Pièges détectés sur votre profil</h3>
+          <div id="liste-pieges"></div>
         </div>
-        <div class="actions">
-          <button class="btn btn-primaire" type="button" id="btn-gen-lettre">Générer la lettre</button>
-          <button class="btn btn-secondaire" type="button" id="btn-copier">Copier</button>
-        </div>
-        <textarea id="sortie-lettre" style="width:100%;margin-top:12px"></textarea>
-      </section>
+      </div>
+      <div class="grille-3" style="margin-top:12px">
+        <label>Nom complet <input type="text" id="nom" placeholder="Ex. Nadia Diallo"></label>
+        <label>Programme visé <input type="text" id="prog" placeholder="Ex. Baccalauréat en informatique"></label>
+        <label>Objectif visé <input type="text" id="obj" placeholder="Ex. Analyste de données"></label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primaire" type="button" id="btn-gen-lettre">Générer la lettre</button>
+        <button class="btn btn-secondaire" type="button" id="btn-copier">Copier</button>
+      </div>
+      <textarea id="sortie-lettre" style="width:100%;margin-top:12px"></textarea>
+    </section>
 
-      <section class="carte" id="immigration">
-        <h2>6. Permis &amp; documents d’immigration</h2>
-        <div class="grille-2">
-          <div class="carte-item">
-            <h3>Ordre des demandes</h3>
-            <p class="doux">1) Lettre d’admission (EED/DLI). 2) Si Québec : autorisation provinciale (ex. CAQ). 3) Demande de permis d’études fédéral avec preuves financières et justificatifs.</p>
-          </div>
-          <div class="carte-item">
-            <h3>Pièces complémentaires fréquentes</h3>
-            <p class="doux">Biométrie (empreintes/photo), examen médical ou certificats de police selon votre pays/parcours, lettre d’explication cohérente et justificatifs du garant si applicable.</p>
-          </div>
+    <section class="carte" id="immigration">
+      <h2>6. Permis &amp; documents d’immigration</h2>
+      <div class="grille-2">
+        <div class="carte-item">
+          <h3>Ordre des demandes</h3>
+          <p class="doux">1) Lettre d’admission (EED/DLI). 2) Si Québec : autorisation provinciale (ex. CAQ). 3) Demande de permis d’études fédéral avec preuves financières et justificatifs.</p>
         </div>
-      </section>
+        <div class="carte-item">
+          <h3>Pièces complémentaires fréquentes</h3>
+          <p class="doux">Biométrie (empreintes/photo), examen médical ou certificats de police selon votre pays/parcours, lettre d’explication cohérente et justificatifs du garant si applicable.</p>
+        </div>
+      </div>
+    </section>
 
-      <section class="carte" id="budget">
-        <h2>7. Budget net &amp; preuves de fonds (12 mois, CAD)</h2>
-        <div class="grille-3">
-          <label>Droits bruts estimés <input type="number" id="frais-bruts" value="18000" min="0" step="500"></label>
-          <label>Bourse / exemption CONFIRMÉE <input type="number" id="bourse-ok" value="0" min="0" step="500"></label>
-          <label>Assurance &amp; frais annexes <input type="number" id="assurance" value="1200" min="0" step="100"></label>
-          <label>Subsistance mensuelle <input type="number" id="mensuel" value="1600" min="0" step="100"></label>
-          <label>Mois couverts <input type="number" id="mois" value="12" min="1" max="24"></label>
-          <label>Fonds / garant disponibles <input type="number" id="fonds" value="30000" min="0" step="500"></label>
-        </div>
-        <div class="grille-3" style="margin-top:14px">
-          <div class="kpi"><span class="doux">Coût net estimé</span><strong id="kpi-total">0 $</strong></div>
-          <div class="kpi"><span class="doux">Écart vs fonds</span><strong id="kpi-ecart">0 $</strong></div>
-          <div class="kpi"><span class="doux">Lecture dossier</span><strong id="kpi-statut">—</strong></div>
-        </div>
-      </section>
+    <section class="carte" id="budget">
+      <h2>7. Budget net &amp; preuves de fonds (12 mois, CAD)</h2>
+      <div class="grille-3">
+        <label>Droits bruts estimés <input type="number" id="frais-bruts" value="18000" min="0" step="500"></label>
+        <label>Bourse / exemption CONFIRMÉE <input type="number" id="bourse-ok" value="0" min="0" step="500"></label>
+        <label>Assurance &amp; frais annexes <input type="number" id="assurance" value="1200" min="0" step="100"></label>
+        <label>Subsistance mensuelle <input type="number" id="mensuel" value="1600" min="0" step="100"></label>
+        <label>Mois couverts <input type="number" id="mois" value="12" min="1" max="24"></label>
+        <label>Fonds / garant disponibles <input type="number" id="fonds" value="30000" min="0" step="500"></label>
+      </div>
+      <div class="grille-3" style="margin-top:14px">
+        <div class="kpi"><span class="doux">Coût net estimé</span><strong id="kpi-total">0 $</strong></div>
+        <div class="kpi"><span class="doux">Écart vs fonds</span><strong id="kpi-ecart">0 $</strong></div>
+        <div class="kpi"><span class="doux">Lecture dossier</span><strong id="kpi-statut">—</strong></div>
+      </div>
+    </section>
 
-      <section class="carte" id="voyage-logement">
-        <h2>8. Préparation au voyage &amp; logement</h2>
-        <div class="grille-2">
-          <div class="carte-item">
-            <h3>Avant l’embarquement</h3>
-            <p class="doux">Conservez en cabine : passeport, lettre d’approbation/permis, lettre d’admission, preuves financières, assurance voyage/santé et coordonnées de l’accueil étudiant.</p>
-          </div>
-          <div class="carte-item">
-            <h3>Trouver un logement sans arnaque</h3>
-            <p class="doux">Privilégiez les résidences universitaires ou un logement temporaire (hôtel, colocation vérifiée) avant de signer un bail long terme. Ne versez jamais d’acompte sans vérification d’identité/visite.</p>
-          </div>
+    <section class="carte" id="voyage-logement">
+      <h2>8. Préparation au voyage &amp; logement</h2>
+      <div class="grille-2">
+        <div class="carte-item">
+          <h3>Avant l’embarquement</h3>
+          <p class="doux">Conservez en cabine : passeport, lettre d’approbation/permis, lettre d’admission, preuves financières, assurance voyage/santé et coordonnées de l’accueil étudiant.</p>
         </div>
-      </section>
+        <div class="carte-item">
+          <h3>Trouver un logement sans arnaque</h3>
+          <p class="doux">Privilégiez les résidences universitaires ou un logement temporaire (hôtel, colocation vérifiée) avant de signer un bail long terme. Ne versez jamais d’acompte sans vérification d’identité/visite.</p>
+        </div>
+      </div>
+    </section>
 
-      <section class="carte" id="banque">
-        <h2>9. Système bancaire, 30 premiers jours &amp; checklist</h2>
-        <div class="grille-2">
-          <div class="carte-item">
-            <h3>Banque au Canada</h3>
-            <p class="doux">Les grandes banques proposent des forfaits nouveaux arrivants / étudiants (souvent avec frais réduits ou exonérés sous conditions). Prévoyez passeport, preuve d’admission/statut, adresse locale et carte de débit/crédit sécurisée pour bâtir votre dossier.</p>
-          </div>
-          <div class="carte-item">
-            <h3>30 premiers jours</h3>
-            <p class="doux">Confirmez votre inscription aux cours, activez votre assurance maladie, demandez vos identifiants administratifs requis et conservez vos preuves de fréquentation à temps plein.</p>
-          </div>
+    <section class="carte" id="banque">
+      <h2>9. Système bancaire, 30 premiers jours &amp; checklist</h2>
+      <div class="grille-2">
+        <div class="carte-item">
+          <h3>Banque au Canada</h3>
+          <p class="doux">Les grandes banques proposent des forfaits nouveaux arrivants / étudiants (souvent avec frais réduits ou exonérés sous conditions). Prévoyez passeport, preuve d’admission/statut, adresse locale et carte de débit/crédit sécurisée pour bâtir votre dossier.</p>
         </div>
+        <div class="carte-item">
+          <h3>30 premiers jours</h3>
+          <p class="doux">Confirmez votre inscription aux cours, activez votre assurance maladie, demandez vos identifiants administratifs requis et conservez vos preuves de fréquentation à temps plein.</p>
+        </div>
+      </div>
 
-        <div class="barre"><i id="barre-fill"></i></div>
-        <div class="checklist" id="checklist">
-          <label><input type="checkbox" data-step="1"><span>Choisir Québec ou hors Québec + vérifier EED/DLI et exigences de français.</span></label>
-          <label><input type="checkbox" data-step="2"><span>Identifier les bourses/exemptions ouvertes à mon statut et activer la veille.</span></label>
-          <label><input type="checkbox" data-step="3"><span>Rassembler pièces, traductions certifiées (si hors FR/EN) et lettre d’intention.</span></label>
-          <label><input type="checkbox" data-step="4"><span>Déposer l’admission, obtenir la lettre, puis faire CAQ (si QC) et permis d’études.</span></label>
-          <label><input type="checkbox" data-step="5"><span>Valider le budget net, préparer le voyage et réserver un logement temporaire sûr.</span></label>
-          <label><input type="checkbox" data-step="6"><span>Ouvrir un compte bancaire, activer l’assurance santé et maintenir le temps plein.</span></label>
-        </div>
-        <div class="actions">
-          <button class="btn btn-secondaire" type="button" id="btn-reset-check">Réinitialiser la checklist</button>
-        </div>
-      </section>
+      <div class="barre"><i id="barre-fill"></i></div>
+      <div class="checklist" id="checklist">
+        <label><input type="checkbox" data-step="1"><span>Choisir Québec ou hors Québec + vérifier EED/DLI et exigences de français.</span></label>
+        <label><input type="checkbox" data-step="2"><span>Identifier les bourses/exemptions ouvertes à mon statut et activer la veille.</span></label>
+        <label><input type="checkbox" data-step="3"><span>Rassembler pièces, traductions certifiées (si hors FR/EN) et lettre d’intention.</span></label>
+        <label><input type="checkbox" data-step="4"><span>Déposer l’admission, obtenir la lettre, puis faire CAQ (si QC) et permis d’études.</span></label>
+        <label><input type="checkbox" data-step="5"><span>Valider le budget net, préparer le voyage et réserver un logement temporaire sûr.</span></label>
+        <label><input type="checkbox" data-step="6"><span>Ouvrir un compte bancaire, activer l’assurance santé et maintenir le temps plein.</span></label>
+      </div>
+      <div class="actions">
+        <button class="btn btn-secondaire" type="button" id="btn-reset-check">Réinitialiser la checklist</button>
+      </div>
+    </section>
 
-      <section class="carte" id="angles-morts">
-        <h2>10. Angles morts, famille &amp; mini-FAQ</h2>
-        <div class="grille-2">
-          <div class="carte-item">
-            <h3>Coûts annexes &amp; démarches</h3>
-            <p class="doux">Frais de dossier par école, tests de langue si exigés, traductions certifiées, biométrie, examen médical ou certificats de police selon le profil, puis frais de renouvellement.</p>
-          </div>
-          <div class="carte-item">
-            <h3>Travail &amp; conformité du statut</h3>
-            <p class="doux">Vérifiez les conditions de travail autorisé (campus, hors campus, stages/CO-OP) et le maintien du statut requis pour éviter de compromettre vos options futures.</p>
-          </div>
-          <div class="carte-item">
-            <h3>Santé, hiver &amp; budget courant</h3>
-            <p class="doux">Couverture santé dès le jour 1 (délais de carence éventuels), ordonnances traduites, forfait mobile, transport étudiant et équipement hivernal.</p>
-          </div>
-          <div class="carte-item">
-            <h3>Banque, impôts &amp; famille</h3>
-            <p class="doux">Frais de transfert international, carte sécurisée, reçus de scolarité pour la déclaration annuelle. Si conjoint/enfants : anticiper garde, scolarité et preuve de fonds élargie.</p>
-          </div>
+    <section class="carte" id="angles-morts">
+      <h2>10. Angles morts, famille &amp; mini-FAQ</h2>
+      <div class="grille-2">
+        <div class="carte-item">
+          <h3>Coûts annexes &amp; démarches</h3>
+          <p class="doux">Frais de dossier par école, tests de langue si exigés, traductions certifiées, biométrie, examen médical ou certificats de police selon le profil, puis frais de renouvellement.</p>
         </div>
+        <div class="carte-item">
+          <h3>Travail &amp; conformité du statut</h3>
+          <p class="doux">Vérifiez les conditions de travail autorisé (campus, hors campus, stages/CO-OP) et le maintien du statut requis pour éviter de compromettre vos options futures.</p>
+        </div>
+        <div class="carte-item">
+          <h3>Santé, hiver &amp; budget courant</h3>
+          <p class="doux">Couverture santé dès le jour 1 (délais de carence éventuels), ordonnances traduites, forfait mobile, transport étudiant et équipement hivernal.</p>
+        </div>
+        <div class="carte-item">
+          <h3>Banque, impôts &amp; famille</h3>
+          <p class="doux">Frais de transfert international, carte sécurisée, reçus de scolarité pour la déclaration annuelle. Si conjoint/enfants : anticiper garde, scolarité et preuve de fonds élargie.</p>
+        </div>
+      </div>
 
-        <div style="margin-top:14px">
-          <details class="faq">
-            <summary>Que faire en cas de refus d’admission ou de retard de permis ?</summary>
-            <p class="doux">Demandez les motifs précis, vérifiez les options de report de rentrée auprès de l’établissement, révisez votre plan sécurité/budget et ne payez pas de frais non remboursables avant confirmation.</p>
-          </details>
-          <details class="faq">
-            <summary>Puis-je compter sur une bourse pour boucler ma preuve de fonds ?</summary>
-            <p class="doux">Uniquement si elle est officiellement confirmée par écrit. Les bourses en attente ou hypothétiques ne doivent pas remplacer la réserve de base.</p>
-          </details>
-          <details class="faq">
-            <summary>Comment préparer l’arrivée avec des enfants ?</summary>
-            <p class="doux">Prévoyez un logement familial temporaire, les carnets de vaccination/scolarité traduits si nécessaire, et calculez un budget de subsistance adapté à la taille du foyer.</p>
-          </details>
-        </div>
-      </section>
-    </div>
+      <div style="margin-top:14px">
+        <details class="faq">
+          <summary>Que faire en cas de refus d’admission ou de retard de permis ?</summary>
+          <p class="doux">Demandez les motifs précis, vérifiez les options de report de rentrée auprès de l’établissement, révisez votre plan sécurité/budget et ne payez pas de frais non remboursables avant confirmation.</p>
+        </details>
+        <details class="faq">
+          <summary>Puis-je compter sur une bourse pour boucler ma preuve de fonds ?</summary>
+          <p class="doux">Uniquement si elle est officiellement confirmée par écrit. Les bourses en attente ou hypothétiques ne doivent pas remplacer la réserve de base.</p>
+        </details>
+        <details class="faq">
+          <summary>Comment préparer l’arrivée avec des enfants ?</summary>
+          <p class="doux">Prévoyez un logement familial temporaire, les carnets de vaccination/scolarité traduits si nécessaire, et calculez un budget de subsistance adapté à la taille du foyer.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <a class="fab-whatsapp" href="contact.html">WhatsApp</a>
 
 <script>
 (function(){
-  const CODE_DEMO = "MALKIA-ETUDES";
-  const app = document.getElementById("app");
-  const statutAcces = document.getElementById("statut-acces");
-  function setUnlock(ok){
-    app.classList.toggle("verrouille", !ok);
-    statutAcces.textContent = ok ? "Accès complet débloqué" : "Aperçu + Guide complet interactif";
-  }
-  if (localStorage.getItem("malkia_etudes_ok") === "1") setUnlock(true);
-  document.getElementById("btn-code")?.addEventListener("click", () => {
-    const s = (prompt("Entrez votre code d’accès :") || "").trim().toUpperCase();
-    if (s === CODE_DEMO) { localStorage.setItem("malkia_etudes_ok", "1"); setUnlock(true); }
-    else if (s) alert("Code invalide. Contactez-nous via Contact.");
-  });
-
   const els = {
     zone: document.getElementById("zone"),
     moyenne: document.getElementById("moyenne"),
@@ -379,89 +360,4 @@ code{background:var(--badge);padding:2px 6px;border-radius:6px;font-size:.86em}
     if (st === "rp") {
       pistes.push({ tag:"Prioritaire", cls:"tag-ok", titre:"Aides publiques & bourses résidents", txt:"Vérifiez les programmes d’aide basés sur les besoins de votre province en plus des bourses d’établissements." });
     } else {
-      pistes.push({ tag:"Pays d’origine", cls:"tag-ok", titre:"Bourses bilatérales & fondations", txt:"Souvent les plus accessibles avant l’admission : ministères, ambassades et fondations." });
-      pistes.push({ tag: z === "qc" ? "Québec" : "Hors Québec", cls:"tag-neutre", titre: z === "qc" ? "Exemptions & bourses d’excellence QC" : "Exonérations liées au français", txt: z === "qc"
-        ? "Vérifier les ententes, quotas et bourses d’exemption propres au programme."
-        : "Cibler les établissements francophones/bilingues proposant des exonérations partielles." });
-      if (moy >= 82) pistes.push({ tag:"Mérite", cls:"tag-ok", titre:"Bourses d’admission / excellence", txt:"Moyenne favorable pour candidater aux bourses d’entrée sur dossier." });
-      if (st === "double") pistes.push({ tag:"À valider", cls:"tag-warn", titre:"Double nationalité / ententes", txt:"Certaines ententes excluent la double nationalité : faites valider par le registraire." });
-    }
-    els.bourses.innerHTML = pistes.map(p => `<article class="carte-item"><span class="tag ${p.cls}">${p.tag}</span><h3>${p.titre}</h3><p class="doux">${p.txt}</p></article>`).join("");
-
-    const baseDom = { gestion:"gestion / administration", tech:"informatique / données", sante:"santé / soutien", metiers:"métiers techniques" }[dom];
-    const sec = moy < 65 ? "Sécurité" : moy < 78 ? "Cible" : "Compétitif";
-    const cardsProg = [
-      { niveau:"Plan Sécurité", tag: moy >= 60 ? "Accessible" : "Prérequis", cls:"tag-ok", txt: dip === "master" || dip === "bac" ? `Certificats / AEC ou DESS en ${baseDom}.` : `DEP, DEC ou AEC en ${baseDom} selon critères.` },
-      { niveau:"Plan Cible", tag: sec, cls:"tag-neutre", txt: dip === "sec" ? `DEC technique ou Baccalauréat en ${baseDom}.` : `Baccalauréat complémentaire ou Maîtrise professionnelle en ${baseDom}.` },
-      { niveau:"Plan Ambitieux", tag: moy >= 80 ? "À tenter" : "Sélectif", cls: moy >= 80 ? "tag-ok" : "tag-warn", txt: `Programmes contingentés ou bourses d’excellence en ${baseDom} : délais très précoces.` }
-    ];
-    els.progs.innerHTML = cardsProg.map(c => `<article class="carte-item"><span class="tag ${c.cls}">${c.tag}</span><h3>${c.niveau}</h3><p class="doux">${c.txt}</p></article>`).join("");
-
-    const pieges = [];
-    if (st !== "rp") pieges.push("Compter sur les aides réservées aux citoyens/RP.");
-    if (z === "qc") pieges.push("Oublier l’ordre CAQ → permis d’études.");
-    if (fr === "debut") pieges.push("Sous-estimer la preuve de français.");
-    if (moy < 70) pieges.push("Ne viser que des filières sélectives.");
-    pieges.push("Payer un intermédiaire promettant un visa ou une admission garantie.");
-    els.pieges.innerHTML = `<ul class="checklist" style="margin-top:6px">${pieges.map(x => `<li class="carte-item">${x}</li>`).join("")}</ul>`;
-  }
-
-  document.getElementById("btn-analyser")?.addEventListener("click", analyser);
-  Object.values(els).forEach(el => { if (el && (el.tagName === "SELECT" || el.tagName === "INPUT")) el.addEventListener("change", analyser); });
-  analyser();
-
-  const bIds = ["frais-bruts","bourse-ok","assurance","mensuel","mois","fonds"];
-  function majBudget(){
-    const v = Object.fromEntries(bIds.map(id => [id, Math.max(0, Number(document.getElementById(id).value) || 0)]));
-    const total = Math.max(0, v["frais-bruts"] - v["bourse-ok"]) + v["assurance"] + (v["mensuel"] * v["mois"]);
-    const ecart = v["fonds"] - total;
-    const fmt = n => n.toLocaleString("fr-CA") + " $";
-    document.getElementById("kpi-total").textContent = fmt(total);
-    const elE = document.getElementById("kpi-ecart");
-    elE.textContent = (ecart >= 0 ? "+" : "") + fmt(ecart);
-    elE.style.color = ecart >= 0 ? "var(--ok)" : "var(--accent)";
-    document.getElementById("kpi-statut").textContent = ecart >= 0 ? "Couvert" : "Écart à combler";
-  }
-  bIds.forEach(id => document.getElementById(id).addEventListener("input", majBudget));
-  majBudget();
-
-  const boxes = [...document.querySelectorAll('#checklist input[type="checkbox"]')];
-  const saved = JSON.parse(localStorage.getItem("malkia_steps") || "[]");
-  boxes.forEach(b => { b.checked = saved.includes(b.dataset.step); });
-  function majBarre(){
-    const done = boxes.filter(b => b.checked).map(b => b.dataset.step);
-    localStorage.setItem("malkia_steps", JSON.stringify(done));
-    document.getElementById("barre-fill").style.width = Math.round((done.length / boxes.length) * 100) + "%";
-  }
-  boxes.forEach(b => b.addEventListener("change", majBarre));
-  majBarre();
-  document.getElementById("btn-reset-check")?.addEventListener("click", () => { boxes.forEach(b => { b.checked = false; }); majBarre(); });
-
-  document.getElementById("btn-gen-lettre")?.addEventListener("click", () => {
-    const nom = (document.getElementById("nom").value || "Prénom Nom").trim();
-    const prog = (document.getElementById("prog").value || "le programme visé").trim();
-    const obj = (document.getElementById("obj").value || "mon projet professionnel").trim();
-    const lieu = els.zone.value === "qc" ? "au Québec" : "dans un établissement francophone/bilingue hors Québec";
-    document.getElementById("sortie-lettre").value =
-`Objet : Demande d’admission — ${prog}
-
-Bonjour,
-
-Je me nomme ${nom} et je soumets ma candidature pour ${prog} ${lieu} (moyenne déclarée : ${els.moyenne.value || "—"} %). Ce projet s’inscrit dans la continuité de mon parcours et vise le rôle de ${obj}.
-
-Mon financement prévisionnel et mes pièces justificatives sont préparés conformément aux exigences de l’établissement et des autorités compétentes.
-
-Cordialement,
-${nom}`;
-  });
-
-  document.getElementById("btn-copier")?.addEventListener("click", async () => {
-    const txt = document.getElementById("sortie-lettre").value;
-    if (!txt) return;
-    await navigator.clipboard?.writeText(txt);
-    alert("Brouillon copié.");
-  });
-})();
-</script>
-</body>
-</html>
+      pistes.push({ tag:"Pays d’origine", cls:"tag-ok", titre:"Bourses bilatérales & fondations", txt
